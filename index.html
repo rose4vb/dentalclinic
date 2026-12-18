@@ -109,18 +109,14 @@ input,textarea{width:100%;font:inherit;padding:10px 16px;border-radius:14px;bord
 details{border-bottom:1px solid var(--mist);padding:14px 0}summary{cursor:pointer;color:var(--navy);font-weight:500}details p{color:var(--slate);margin-top:6px}
 /* contact+footer */
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}.ct div{background:var(--soft);padding:22px;border-radius:24px}.ct small{color:var(--slate)}
-footer{background:var(--ice);color:var(--navy);margin-top:90px;overflow:hidden;text-align:center}
-.sm{overflow:hidden}.sm svg{display:block;width:100%;min-width:640px;position:relative;left:50%;transform:translateX(-50%)}
-.sm path:first-child{fill:none;stroke:var(--navy);stroke-width:1.5}.sm path+path{fill:var(--navy)}
-.fn{font-weight:300;font-size:clamp(28px,5vw,46px);margin-top:6px}.fs{color:var(--slate);font-size:14px}
-.fl{display:flex;justify-content:center;gap:34px;margin-top:28px;font-size:15px}
-.fl a{position:relative}.fl a::after{content:"";position:absolute;inset:auto 0 -3px;height:1px;background:var(--navy);transform:scaleX(0);transition:.35s}.fl a:hover::after{transform:scaleX(1)}
-.credit{padding:64px 0 20px;direction:ltr;font-family:Manrope,sans-serif}
-.credit small{display:block;font-size:9px;letter-spacing:.34em;color:var(--slate)}
-.credit b{display:block;font-weight:700;font-size:14px;letter-spacing:.36em;margin:6px 0 2px}
-.credit i{font-style:normal;font-size:10px;letter-spacing:.3em;color:var(--slate)}
+footer{position:relative;margin-top:130px;background:radial-gradient(ellipse 55% 70% at 50% 0,var(--mist),var(--soft) 72%);border-radius:70px 70px 0 0;padding:100px 0 28px;color:var(--navy)}
+.ft{position:absolute;top:-96px;left:calc(50% - 76px);width:152px;height:auto;filter:drop-shadow(0 22px 18px #243b4a33);animation:fl 7s ease-in-out infinite;pointer-events:none}
+.credit{margin:0 auto;padding-top:24px;border-top:1px solid var(--silver);max-width:420px;text-align:center;direction:ltr;font-family:Manrope,sans-serif;overflow-wrap:anywhere}
+.credit small{display:block;font-size:9px;letter-spacing:.3em;color:var(--slate)}
+.credit b{display:block;font-weight:700;font-size:15px;letter-spacing:.3em;color:var(--navy);margin:6px 0 2px}
+.credit i{font-style:normal;font-size:10px;letter-spacing:.26em;color:var(--slate)}
 .credit span{display:block;font:300 12px Vazirmatn;direction:rtl;color:var(--slate);margin-top:2px}
-.fbot{font-size:12px;color:var(--slate);padding-bottom:30px}
+.fbot{text-align:center;font-size:12px;color:var(--slate);margin-top:20px}
 .rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -192,12 +188,9 @@ footer{background:var(--ice);color:var(--navy);margin-top:90px;overflow:hidden;t
 <p class="note">مشخصات تماس از بخش CFG در ابتدای اسکریپت تنظیم می‌شود و مشخصات ساختگی درج نشده است. نقشهٔ داخل صفحه در این میزبانی مجاز نیست؛ دکمهٔ نقشه پس از ثبت نشانی فعال می‌شود.</p></div></section>
 </main>
 
-<footer><div class="sm" aria-hidden="true"><svg viewBox="0 0 800 130"><path d="M-100 8Q400 132 900 8"/><path transform="translate(364 49) scale(1.8)" d="M9 9c3-4 8-3 11-1 3-2 8-3 11 1 2 7-2 12-3 20-1 4-4 4-5 0-1-3-2-5-3-5s-2 2-3 5c-1 4-4 4-5 0-1-8-5-13-3-20z"/></svg></div>
-<div class="wrap"><h2 class="fn">دکتر ایمان برنجیان</h2><p class="fs">دندان‌پزشکی</p>
-<nav class="fl" aria-label="پیوندهای فوتر"><a href="#services">خدمات</a><a href="#booking">رزرو نوبت</a><a href="#contact">تماس</a></nav>
+<footer><img class="ft" id="ft" alt="" aria-hidden="true"><div class="wrap">
 <div class="credit"><small>DESIGNED &amp; DEVELOPED BY</small><b>MADE BY ROSE</b><i>ROZITA ALAHYARI</i><span>رزیتا الهیاری</span></div>
-<div class="fbot">© <span id="yr"></span> دکتر ایمان برنجیان</div>
-</div></footer>
+<div class="fbot">© <span id="yr"></span> دکتر ایمان برنجیان</div></div></footer>
 
 <dialog id="dlg"><button class="x" aria-label="بستن" id="dx">✕</button><div class="dc" id="dc"></div></dialog>
 
@@ -239,6 +232,7 @@ $("#q").oninput=blog;$("#cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.
 $("#posts").onclick=e=>{const b=e.target.closest(".p");if(b){const p=P[b.dataset.i];open(`<small>${p[0]}</small><h2>${p[1]}</h2><p class="note">متن کامل این مقاله نمونه است و پس از تأیید مطب جایگزین می‌شود. آمادهٔ اتصال به CMS.</p>`)}};
 blog();
 $("#yr").textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric"}).format(new Date());
+$("#ft").src=$("#tooth").src;
 /* anatomy */
 const A={enamel:["مینا","سخت‌ترین بافت بدن و پوشش بیرونی تاج دندان است. مینای آسیب‌دیده خودبه‌خود بازسازی نمی‌شود، پس مراقبت روزانه اهمیت دارد."],dentin:["عاج","لایه‌ای زیر مینا که نرم‌تر است و بخش عمده دندان را می‌سازد. وقتی مینا آسیب ببیند، عاج در معرض قرار می‌گیرد و ممکن است حساسیت ایجاد شود."],pulp:["پالپ","بافت نرم داخل دندان که عروق و عصب دارد. التهاب یا عفونت عمیق آن از مواردی است که ممکن است به عصب‌کشی نیاز پیدا کند."],root:["ریشه","بخشی که دندان را در استخوان فک نگه می‌دارد. پایه ایمپلنت جای ریشه طبیعی دندان قرار می‌گیرد."]};
 function an(k){document.querySelectorAll("#asv g").forEach(g=>g.style.opacity=g.dataset.k==k?1:.3);$("#at").innerHTML=`<b style="color:var(--navy)">${A[k][0]}</b><br>${A[k][1]}`;document.querySelectorAll("#al button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k))}
